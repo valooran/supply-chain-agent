@@ -3,16 +3,13 @@ from datetime import date
 
 from supply_agent.llm import call_claude
 from supply_agent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
+from supply_agent.prompts import load_prompt
 
 MAX_STEPS = 8
 
 
-def build_system_prompt() -> str:
-    return (
-        "You are a supply chain assistant. "
-        f"Today's date is {date.today().isoformat()}. "
-        "Use the tools to answer. Don't guess."
-    )
+def build_system_prompt(version: str = "v2") -> str:
+    return load_prompt(f"system_{version}", today=date.today().isoformat())
 
 
 def run_tool(name: str, tool_input: dict):
@@ -25,8 +22,8 @@ def run_tool(name: str, tool_input: dict):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def run_agent(question: str, verbose: bool = True) -> str:
-    system = build_system_prompt()
+def run_agent(question: str, verbose: bool = True, prompt_version: str = "v2") -> str:
+    system = build_system_prompt(version=prompt_version)
     messages = [{"role": "user", "content": question}]
 
     for step in range(1, MAX_STEPS + 1):

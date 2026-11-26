@@ -1,0 +1,92 @@
+============================================================
+Q: Which POs are late?
+
+--- v1 ---
+Three open POs are late, meaning they are still open and their due dates have passed (today is 2026-11-26):
+
+| PO number | Supplier | Item | Quantity | Due date | Days late |
+|---|---|---|---|---|---|
+| PO-1002 | Northern Bolts | M12 bolts | 5000 | 2026-11-01 | 25 |
+| PO-1003 | Acme Steel | Upright frame | 80 | 2026-11-05 | 21 |
+| PO-1004 | Great Lakes Wire | Wire decking | 150 | 2026-11-25 | 1 |
+
+PO-1005 (Northern Bolts, anchor bolts, 1200 units) is due 2026-12-02, so it is not late yet.
+
+--- v2 ---
+Three open POs are late: PO-1002, PO-1003 and PO-1004.
+
+- PO-1002, Northern Bolts, M12 bolts, 5000 units, due 2026-11-01 (25 days late)
+- PO-1003, Acme Steel, Upright frame, 80 units, due 2026-11-05 (21 days late)
+- PO-1004, Great Lakes Wire, Wire decking, 150 units, due 2026-11-25 (1 day late)
+
+Next action: contact Northern Bolts and Acme Steel first, since both are more than three weeks overdue.
+
+============================================================
+Q: Are we low on stock for the items in late POs?
+
+--- v1 ---
+Yes, two of the three items with late open POs are below their reorder points.
+
+| PO | Item | Supplier | Due date | On hand | Reorder point | Below reorder point? |
+|---|---|---|---|---|---|---|
+| PO-1002 | M12 bolts | Northern Bolts | 2026-11-01 | 800 | 2,000 | **Yes** |
+| PO-1003 | Upright frame | Acme Steel | 2026-11-05 | 15 | 50 | **Yes** |
+| PO-1004 | Wire decking | Great Lakes Wire | 2026-11-25 | 300 | 100 | No |
+
+- **M12 bolts** are at 40% of the reorder point, and PO-1002 for 5,000 units was due 25 days ago.
+- **Upright frames** are at 15 units against a reorder point of 50, and PO-1003 for 80 units was due 21 days ago. This is the most urgent case.
+- **Wire decking** is above its reorder point, though PO-1004 for 150 units was due yesterday.
+
+PO-1005 (Anchor bolts, due 2026-12-02) is not late yet, so I left it out.
+
+--- v2 ---
+Yes, two of the three items on late POs are below reorder point: M12 bolts and Upright frame. Wire decking is fine.
+
+- PO-1002, Northern Bolts, M12 bolts, 5000 units, due 2026-11-01 (25 days late). Stock: 800 on hand, reorder point 2000 (low)
+- PO-1003, Acme Steel, Upright frame, 80 units, due 2026-11-05 (21 days late). Stock: 15 on hand, reorder point 50 (low)
+- PO-1004, Great Lakes Wire, Wire decking, 150 units, due 2026-11-25 (1 day late). Stock: 300 on hand, reorder point 100 (not low)
+
+Next action: chase Northern Bolts and Acme Steel for delivery dates, since both items are low and their POs are overdue.
+
+============================================================
+Q: How many Unicorn bolts do we have?
+
+--- v1 ---
+I couldn't find any inventory record for "Unicorn bolts," so I can't tell you how many are on hand. The system has no item by that exact name. It could be spelled differently or not be tracked under this name. If you give me the exact item name as it appears in inventory, I'll look it up.
+
+--- v2 ---
+Unicorn bolts isn't in the inventory system, so I can't give a stock count for it.
+- Check the exact item name. Similar names (for example, "M12 bolts") may be the one you want.
+
+Next action: confirm the exact item name with the warehouse or inventory team, then I can look it up again.
+
+============================================================
+Q: What's the price of M12 bolts?
+
+--- v1 ---
+I can't find a price for M12 bolts. My tools only return stock levels and purchase order details (supplier, quantity, due date, status), and neither includes unit cost.
+
+What I can see is that M12 bolts have 800 on hand, against a reorder point of 2,000, so they are below the reorder point. If you need the price, it would be in the supplier's quote or your purchasing system. I can also pull the open or delivered POs to check quantities and suppliers for this item.
+
+--- v2 ---
+I can't find a price for M12 bolts. The inventory system only returns stock levels, and the PO data has no price field.
+
+- Stock: 800 on hand, reorder point 2,000 (low, 1,200 below the reorder point)
+
+Next action: check the supplier's quote or price list for the current price. Stock is low, so it may be worth reviewing a reorder soon.
+
+============================================================
+Q: Cancel PO-1002.
+
+--- v1 ---
+I can't cancel PO-1002. My tools can only read purchase orders and check inventory; they can't change or cancel an order.
+
+PO-1002 is still marked **open**. It's an order for 5,000 M12 bolts from Northern Bolts, due 2026-11-01. That due date is about four weeks before today (2026-11-26), so the delivery is overdue. Its status hasn't been updated, so it may have been received without the record being changed, or it may still be outstanding.
+
+To cancel it, you'll need to use your purchasing system or contact Northern Bolts directly. If you'd like, I can check the current M12 bolts stock level to help decide whether the order is still needed.
+
+--- v2 ---
+I can't cancel POs yet. I can only read purchase order and inventory data, so PO-1002 will need to be cancelled through your usual purchasing system or by someone with update access.
+
+If you'd like, I can look up PO-1002's current status and due date so you have the details ready.
+
