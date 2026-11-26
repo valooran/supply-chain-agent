@@ -1,0 +1,53 @@
+import json
+from datetime import date
+
+from supply_agent.llm import call_claude
+from supply_agent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
+
+MAX_STEPS = 8
+
+
+def build_system_prompt() -> str:
+    return (
+        "You are a supply chain assistant. "
+        f"Today's date is {date.today().isoformat()}. "
+        "Use the tools to answer. Don't guess."
+    )
+
+
+def run_tool(name: str, tool_input: dict):
+    func = TOOL_FUNCTIONS.get(name)
+    if func is None:
+        return {"error": f"Unknown tool: {name}"}
+    try:
+        return func(**tool_input)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def run_agent(question: str, verbose: bool = True) -> str:
+    system = build_system_prompt()
+    messages = [{"role": "user", "content": question}]
+
+    for step in range(1, MAX_STEPS + 1):
+        response = call_claude(system, messages, tools=TOOL_SCHEMAS)
+        messages.append({"role": "assistant", "content": response.content})
+
+        if response.stop_reason != "tool_use":
+            return "".join(b.text for b in response.content if b.type == "text")
+
+        tool_results = []
+        for block in response.content:
+            if block.type == "tool_use":
+                if verbose:
+                    print(f"[step {step}] {block.name}({block.input})")
+                result = run_tool(block.name, block.input)
+                tool_results.append({
+                    "type": "tool_result",
+                    "tool_use_id": block.id,
+                    "content": json.dumps(result),
+                    "is_error": isinstance(result, dict) and "error" in result,
+                })
+        messages.append({"role": "user", "content": tool_results})
+
+    return f"Stopped after {MAX_STEPS} steps without a final answer."
