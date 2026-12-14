@@ -8,8 +8,11 @@ from supply_agent.prompts import load_prompt
 MAX_STEPS = 8
 
 
-def build_system_prompt(version: str = "v2") -> str:
-    return load_prompt(f"system_{version}", today=date.today().isoformat())
+def build_system_prompt(version: str = "v2", summary: str = "") -> str:
+    prompt = load_prompt(f"system_{version}", today=date.today().isoformat())
+    if summary:
+        prompt += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
+    return prompt
 
 
 def run_tool(name: str, tool_input: dict):
@@ -22,16 +25,19 @@ def run_tool(name: str, tool_input: dict):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def run_agent(question: str, verbose: bool = True, prompt_version: str = "v2") -> str:
-    system = build_system_prompt(version=prompt_version)
-    messages = [{"role": "user", "content": question}]
+def run_agent(question, history=None, summary="", verbose=True, prompt_version="v2"):
+    system = build_system_prompt(prompt_version, summary)
+    messages = list(history or []) + [{"role": "user", "content": question}]
 
     for step in range(1, MAX_STEPS + 1):
         response = call_claude(system, messages, tools=TOOL_SCHEMAS)
+        if verbose:
+            print(f"[step {step}] input tokens: {response.usage.input_tokens}")
         messages.append({"role": "assistant", "content": response.content})
 
         if response.stop_reason != "tool_use":
-            return "".join(b.text for b in response.content if b.type == "text")
+            answer = "".join(b.text for b in response.content if b.type == "text")
+            return answer, messages
 
         tool_results = []
         for block in response.content:
@@ -47,4 +53,4 @@ def run_agent(question: str, verbose: bool = True, prompt_version: str = "v2") -
                 })
         messages.append({"role": "user", "content": tool_results})
 
-    return f"Stopped after {MAX_STEPS} steps without a final answer."
+    return f"Stopped after {MAX_STEPS} steps without a final answer.", messages

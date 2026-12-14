@@ -13,5 +13,6 @@ for q in QUESTIONS:
     print("Q:", q)
     for version in ["v1", "v2"]:
         print(f"\n--- {version} ---")
-        print(run_agent(q, verbose=False, prompt_version=version))
+        answer, _ = run_agent(q, verbose=False, prompt_version=version)
+        print(answer)
     print()
