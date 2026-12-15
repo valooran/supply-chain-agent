@@ -8,7 +8,7 @@ from supply_agent.prompts import load_prompt
 MAX_STEPS = 8
 
 
-def build_system_prompt(version: str = "v2", summary: str = "") -> str:
+def build_system_prompt(version: str = "v3", summary: str = "") -> str:
     prompt = load_prompt(f"system_{version}", today=date.today().isoformat())
     if summary:
         prompt += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
@@ -25,7 +25,7 @@ def run_tool(name: str, tool_input: dict):
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def run_agent(question, history=None, summary="", verbose=True, prompt_version="v2"):
+def run_agent(question, history=None, summary="", verbose=True, prompt_version="v3"):
     system = build_system_prompt(prompt_version, summary)
     messages = list(history or []) + [{"role": "user", "content": question}]
 

@@ -1,4 +1,5 @@
 from supply_agent.tools.inventory import query_inventory
+from supply_agent.tools.policies import search_policies
 from supply_agent.tools.purchase_orders import read_purchase_orders
 
 TOOL_SCHEMAS = [
@@ -34,9 +35,26 @@ TOOL_SCHEMAS = [
             "required": ["item"],
         },
     },
+    {
+        "name": "search_policies",
+        "description": (
+            "Search the company's purchasing policies (late deliveries, expediting, "
+            "supplier communication). Use for questions about rules, approvals, "
+            "escalation or what the buyer should do. Returns the top matching policy "
+            "sections with their source file."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "What to look up, in plain words."}
+            },
+            "required": ["query"],
+        },
+    },
 ]
 
 TOOL_FUNCTIONS = {
     "read_purchase_orders": read_purchase_orders,
     "query_inventory": query_inventory,
+    "search_policies": search_policies,
 }

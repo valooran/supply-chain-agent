@@ -5,5 +5,6 @@ Summary: AI agent for purchase orders and inventory
 Requires-Python: >=3.11
 Requires-Dist: anthropic
 Requires-Dist: python-dotenv
+Requires-Dist: httpx
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
