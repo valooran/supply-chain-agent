@@ -2,8 +2,9 @@ import json
 from datetime import date
 
 from supply_agent.llm import call_claude
-from supply_agent.tools import TOOL_FUNCTIONS, TOOL_SCHEMAS
+from supply_agent.tools import TOOL_FUNCTIONS, get_tool_schemas, mcp_tool_names
 from supply_agent.prompts import load_prompt
+from supply_agent.mcp_client import call_inventory_tool
 
 MAX_STEPS = 8
 
@@ -14,23 +15,22 @@ def build_system_prompt(version: str = "v3", summary: str = "") -> str:
         prompt += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
     return prompt
 
-
 def run_tool(name: str, tool_input: dict):
-    func = TOOL_FUNCTIONS.get(name)
-    if func is None:
-        return {"error": f"Unknown tool: {name}"}
     try:
-        return func(**tool_input)
+        if name in TOOL_FUNCTIONS:
+            return TOOL_FUNCTIONS[name](**tool_input)
+        if name in mcp_tool_names():
+            return call_inventory_tool(name, tool_input)
+        return {"error": f"Unknown tool: {name}"}
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
-
 
 def run_agent(question, history=None, summary="", verbose=True, prompt_version="v3"):
     system = build_system_prompt(prompt_version, summary)
     messages = list(history or []) + [{"role": "user", "content": question}]
 
     for step in range(1, MAX_STEPS + 1):
-        response = call_claude(system, messages, tools=TOOL_SCHEMAS)
+        response = call_claude(system, messages, tools=get_tool_schemas())
         if verbose:
             print(f"[step {step}] input tokens: {response.usage.input_tokens}")
         messages.append({"role": "assistant", "content": response.content})

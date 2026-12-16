@@ -2,8 +2,10 @@ README.md
 pyproject.toml
 src/supply_agent/__init__.py
 src/supply_agent/agent.py
+src/supply_agent/api.py
 src/supply_agent/config.py
 src/supply_agent/llm.py
+src/supply_agent/mcp_client.py
 src/supply_agent/memory.py
 src/supply_agent/paths.py
 src/supply_agent/rag.py
@@ -21,6 +23,7 @@ src/supply_chain_agent.egg-info/dependency_links.txt
 src/supply_chain_agent.egg-info/requires.txt
 src/supply_chain_agent.egg-info/top_level.txt
 tests/test_config.py
+tests/test_mcp_server.py
 tests/test_memory.py
 tests/test_prompts.py
 tests/test_rag.py

@@ -2,6 +2,8 @@ anthropic
 python-dotenv
 httpx
 mcp[cli]<3,>=2.1
+fastapi
+uvicorn
 
 [dev]
 pytest

@@ -1,6 +1,6 @@
-from supply_agent.tools.inventory import query_inventory
 from supply_agent.tools.policies import search_policies
 from supply_agent.tools.purchase_orders import read_purchase_orders
+from supply_agent.mcp_client import list_inventory_tools
 
 TOOL_SCHEMAS = [
     {
@@ -23,19 +23,6 @@ TOOL_SCHEMAS = [
         },
     },
     {
-        "name": "query_inventory",
-        "description": (
-            "Look up current stock for one item. Returns on_hand, reorder_point and "
-            "whether stock is below the reorder point. The item name must match "
-            "exactly, e.g. 'M12 bolts'."
-        ),
-        "input_schema": {
-            "type": "object",
-            "properties": {"item": {"type": "string", "description": "Exact item name."}},
-            "required": ["item"],
-        },
-    },
-    {
         "name": "search_policies",
         "description": (
             "Search the company's purchasing policies (late deliveries, expediting, "
@@ -55,6 +42,11 @@ TOOL_SCHEMAS = [
 
 TOOL_FUNCTIONS = {
     "read_purchase_orders": read_purchase_orders,
-    "query_inventory": query_inventory,
     "search_policies": search_policies,
 }
+
+def get_tool_schemas() -> list[dict]:
+    return TOOL_SCHEMAS + list_inventory_tools()
+
+def mcp_tool_names() -> set[str]:
+    return {t["name"] for t in list_inventory_tools()}
