@@ -27,9 +27,9 @@ async def _list_tools() -> list[dict]:
 
 def _parse(result):
     texts = [c.text for c in result.content if getattr(c, "type", None) == "text"]
-    if getattr(result, "isError", False):
+    if getattr(result, "is_error", False):
         return {"error": "\n".join(texts)}
-    structured = getattr(result, "structuredContent", None)
+    structured = getattr(result, "structured_content", None)
     if structured is not None:
         if isinstance(structured, dict) and set(structured) == {"result"}:
             return structured["result"]

@@ -3,6 +3,7 @@ import sqlite3
 import pytest
 
 from mcp_server.inventory_server import connect, query
+from supply_agent.mcp_client import call_inventory_tool
 
 
 def test_low_stock_query_finds_three_items():
@@ -17,3 +18,7 @@ def test_database_rejects_writes():
             conn.execute("DELETE FROM inventory")
     finally:
         conn.close()
+        
+def test_mcp_error_is_flagged():
+    result = call_inventory_tool("get_stock", {})  # missing the required "item"
+    assert isinstance(result, dict) and "error" in result
