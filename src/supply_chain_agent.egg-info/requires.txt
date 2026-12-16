@@ -1,6 +1,7 @@
 anthropic
 python-dotenv
 httpx
+mcp[cli]<3,>=2.1
 
 [dev]
 pytest

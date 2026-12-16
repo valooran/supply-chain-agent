@@ -6,11 +6,14 @@ src/supply_agent/config.py
 src/supply_agent/llm.py
 src/supply_agent/memory.py
 src/supply_agent/paths.py
+src/supply_agent/rag.py
 src/supply_agent/prompts/__init__.py
 src/supply_agent/prompts/system_v1.md
 src/supply_agent/prompts/system_v2.md
+src/supply_agent/prompts/system_v3.md
 src/supply_agent/tools/__init__.py
 src/supply_agent/tools/inventory.py
+src/supply_agent/tools/policies.py
 src/supply_agent/tools/purchase_orders.py
 src/supply_chain_agent.egg-info/PKG-INFO
 src/supply_chain_agent.egg-info/SOURCES.txt
@@ -20,4 +23,5 @@ src/supply_chain_agent.egg-info/top_level.txt
 tests/test_config.py
 tests/test_memory.py
 tests/test_prompts.py
+tests/test_rag.py
 tests/test_tools.py

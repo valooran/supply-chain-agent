@@ -6,5 +6,6 @@ Requires-Python: >=3.11
 Requires-Dist: anthropic
 Requires-Dist: python-dotenv
 Requires-Dist: httpx
+Requires-Dist: mcp[cli]<3,>=2.1
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
