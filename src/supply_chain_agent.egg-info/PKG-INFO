@@ -9,5 +9,6 @@ Requires-Dist: httpx
 Requires-Dist: mcp[cli]<3,>=2.1
 Requires-Dist: fastapi
 Requires-Dist: uvicorn
+Requires-Dist: langfuse
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"

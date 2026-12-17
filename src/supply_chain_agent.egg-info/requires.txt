@@ -4,6 +4,7 @@ httpx
 mcp[cli]<3,>=2.1
 fastapi
 uvicorn
+langfuse
 
 [dev]
 pytest

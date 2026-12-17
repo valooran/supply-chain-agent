@@ -22,6 +22,7 @@ src/supply_chain_agent.egg-info/SOURCES.txt
 src/supply_chain_agent.egg-info/dependency_links.txt
 src/supply_chain_agent.egg-info/requires.txt
 src/supply_chain_agent.egg-info/top_level.txt
+tests/test_api.py
 tests/test_config.py
 tests/test_mcp_server.py
 tests/test_memory.py

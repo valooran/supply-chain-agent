@@ -2,12 +2,13 @@ import json
 from datetime import date
 
 from supply_agent.llm import call_claude
-from supply_agent.tools import TOOL_FUNCTIONS, get_tool_schemas, mcp_tool_names
+from supply_agent.registry import TOOL_FUNCTIONS, get_tool_schemas, mcp_tool_names
 from supply_agent.prompts import load_prompt
 from supply_agent.mcp_client import call_inventory_tool
 
-MAX_STEPS = 8
+from langfuse import observe
 
+MAX_STEPS = 8
 
 def build_system_prompt(version: str = "v3", summary: str = "") -> str:
     prompt = load_prompt(f"system_{version}", today=date.today().isoformat())
@@ -15,6 +16,7 @@ def build_system_prompt(version: str = "v3", summary: str = "") -> str:
         prompt += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
     return prompt
 
+@observe()
 def run_tool(name: str, tool_input: dict):
     try:
         if name in TOOL_FUNCTIONS:
@@ -25,6 +27,7 @@ def run_tool(name: str, tool_input: dict):
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
 
+@observe(name="agent-run")
 def run_agent(question, history=None, summary="", verbose=True, prompt_version="v3"):
     system = build_system_prompt(prompt_version, summary)
     messages = list(history or []) + [{"role": "user", "content": question}]
