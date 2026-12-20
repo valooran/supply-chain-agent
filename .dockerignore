@@ -1,0 +1,12 @@
+.venv
+.env
+.git
+.cache
+__pycache__
+*.pyc
+.pytest_cache
+*.egg-info
+data/sample/*.db
+data/policies/index.json
+docs
+tests

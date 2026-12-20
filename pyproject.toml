@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+cloud = ["fastembed"]
 
 [tool.setuptools.package-data]
 supply_agent = ["prompts/*.md"]
