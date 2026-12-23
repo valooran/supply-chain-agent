@@ -1,3 +1,5 @@
+![CI](https://github.com/valooran/supply-chain-agent/actions/workflows/ci.yml/badge.svg)
+
 # Supply Chain Agent
 
 An AI agent that helps a purchasing team track late purchase orders, check stock and follow company policy. Built from scratch on the Claude API.

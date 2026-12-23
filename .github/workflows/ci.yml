@@ -15,3 +15,31 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      ACR: valsupplyagentacr
+      APP: val-supply-agent
+      RG: val-supply-agent-rg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Build and push image
+        run: |
+          az acr login --name $ACR
+          docker build -t $ACR.azurecr.io/supply-agent:${{ github.sha }} .
+          docker push $ACR.azurecr.io/supply-agent:${{ github.sha }}
+      - name: Deploy to Container Apps
+        run: |
+          az extension add --name containerapp --upgrade
+          az containerapp update --name $APP --resource-group $RG --image $ACR.azurecr.io/supply-agent:${{ github.sha }}
