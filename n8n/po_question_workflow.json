@@ -1,0 +1,104 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "po-question",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "82798c7b-82a0-4520-99ec-b9e6a0639671",
+      "name": "Webhook",
+      "webhookId": "61775421-e2ee-489c-8b06-054122cc92d2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://val-supply-agent.bravebeach-1a59735b.canadacentral.azurecontainerapps.io/ask",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "question",
+              "value": "={{ $json.body.question }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1fcd796d-a91f-48a0-b061-9f8122b8ce5c",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "DaqC8h2xSLlrkf51",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "05bcd097-eedc-44d2-ac46-da747a162b39",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "551cb3e3-9063-4bfa-89db-01f253bedb05",
+  "meta": {
+    "instanceId": "55307b062288efc9e684699729bbba03868ea8625eb10f70ba93463289e86bb3"
+  },
+  "nodeGroups": [],
+  "id": "cbFhtk6mr6OjA0OS",
+  "tags": []
+}
