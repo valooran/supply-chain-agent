@@ -68,14 +68,15 @@ def strip_thinking(messages: list) -> list:
     return cleaned
 
 class Conversation:
-    def __init__(self, max_turns: int = MAX_TURNS):
+    def __init__(self, max_turns: int = MAX_TURNS, role: str = "viewer"):
         self.messages = []
         self.summary = ""
         self.max_turns = max_turns
+        self.role = role
 
     def ask(self, question: str, verbose: bool = True) -> str:
         answer, self.messages = run_agent(
-            question, history=self.messages, summary=self.summary, verbose=verbose
+            question, history=self.messages, summary=self.summary, verbose=verbose, role=self.role
         )
         self.messages = strip_thinking(self.messages)
         old, recent = trim_history(self.messages, self.max_turns)

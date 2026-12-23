@@ -35,14 +35,15 @@ def review(draft: str, po: dict, policy: str) -> dict:
 def draft_supplier_email(po_number: str) -> dict:
     po = next((p for p in read_purchase_orders() if p["po_number"] == po_number), None)
     if po is None:
-        return {"error": f"No PO found with number {po_number}"}
+            return {"error": f"No PO found with number {po_number}"}
+    facts = {k: po[k] for k in ("po_number", "supplier", "item", "quantity", "due_date")}
 
     policy = _policy()
     writer = load_prompt("writer_v1", today=date.today().isoformat(), policy=policy)
-    messages = [{"role": "user", "content": f"PO facts:\n{json.dumps(po)}\n\nWrite the follow-up email."}]
+    messages = [{"role": "user", "content": f"PO facts:\n{json.dumps(facts)}\n\nWrite the follow-up email."}]
 
     draft = ask_claude(writer, messages, max_tokens=1500)
-    verdict = review(draft, po, policy)
+    verdict = review(draft, facts, policy)
     rounds = 0
     while not verdict.get("approved") and rounds < MAX_REVISIONS:
         rounds += 1
@@ -52,7 +53,7 @@ def draft_supplier_email(po_number: str) -> dict:
             {"role": "user", "content": f"A reviewer found these issues. Rewrite the email to fix them:\n- {issues}"},
         ]
         draft = ask_claude(writer, messages, max_tokens=1500)
-        verdict = review(draft, po, policy)
+        verdict = review(draft, facts, policy)
 
     return {
         "po_number": po_number,

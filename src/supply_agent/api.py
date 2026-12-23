@@ -9,10 +9,15 @@ from supply_agent.agent import run_agent
 app = FastAPI(title="Supply Chain Agent")
 
 
-def require_api_key(x_api_key: str | None = Header(default=None)):
-    expected = os.getenv("APP_API_KEY")
-    if not expected or not x_api_key or not secrets.compare_digest(x_api_key, expected):
-        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+def get_role(x_api_key: str | None = Header(default=None)) -> str:
+    keys = {
+        "viewer": os.getenv("VIEWER_API_KEY"),
+        "approver": os.getenv("APPROVER_API_KEY"),
+    }
+    for role, expected in keys.items():
+        if expected and x_api_key and secrets.compare_digest(x_api_key, expected):
+            return role
+    raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 
 class AskRequest(BaseModel):
@@ -21,6 +26,7 @@ class AskRequest(BaseModel):
 
 class AskResponse(BaseModel):
     answer: str
+    role: str
 
 
 @app.get("/health")
@@ -28,7 +34,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/ask", response_model=AskResponse, dependencies=[Depends(require_api_key)])
-def ask(req: AskRequest):
-    answer, _ = run_agent(req.question, verbose=False)
-    return AskResponse(answer=answer)
+@app.post("/ask", response_model=AskResponse)
+def ask(req: AskRequest, role: str = Depends(get_role)):
+    answer, _ = run_agent(req.question, verbose=False, role=role)
+    return AskResponse(answer=answer, role=role)
