@@ -6,7 +6,7 @@ log = logging.getLogger("security")
 ROLE_TOOLS = {
     "viewer": {
         "read_purchase_orders", "search_policies", "get_stock", "search_items", "list_low_stock",
-        "list_purchase_orders", "get_purchase_order", "get_product_stock", "list_below_reorder",
+        "list_purchase_orders", "get_purchase_order", "get_product_stock", "list_below_reorder","generate_po_summary", 
     },
 }
 

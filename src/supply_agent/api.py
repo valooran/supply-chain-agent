@@ -3,7 +3,9 @@ import secrets
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
+from fastapi.responses import FileResponse
 
+from supply_agent.reports import document_path
 from supply_agent.agent import run_agent
 
 app = FastAPI(title="Supply Chain Agent")
@@ -38,3 +40,10 @@ def health():
 def ask(req: AskRequest, role: str = Depends(get_role)):
     answer, _ = run_agent(req.question, verbose=False, role=role)
     return AskResponse(answer=answer, role=role)
+
+@app.get("/documents/{doc_id}")
+def download_document(doc_id: str, role: str = Depends(get_role)):
+    path = document_path(doc_id)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return FileResponse(path, media_type="application/pdf", filename=path.name)

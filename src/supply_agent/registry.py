@@ -1,5 +1,6 @@
 from supply_agent.drafting import draft_supplier_email
 from supply_agent.mcp_client import list_mcp_tools
+from supply_agent.reports import generate_po_summary
 from supply_agent.tools.policies import search_policies
 from supply_agent.tools.purchase_orders import read_purchase_orders
 from supply_agent.config import data_source
@@ -55,12 +56,25 @@ TOOL_SCHEMAS = [
             "required": ["po_number"],
         },
     },
+    {
+        "name": "generate_po_summary",
+        "description": (
+            "Create a PDF summary report for one purchase order: details, lines, stock impact, "
+            "lateness, relevant policy and a short assessment. Returns a download link to give the user."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {"po_number": {"type": "string", "description": "e.g. P00007 or PO-1003"}},
+            "required": ["po_number"],
+        },
+    },
 ]
 
 TOOL_FUNCTIONS = {
     "read_purchase_orders": read_purchase_orders,
     "search_policies": search_policies,
     "draft_supplier_email": draft_supplier_email,
+    "generate_po_summary": generate_po_summary,
 }
 
 def get_tool_schemas() -> list[dict]:

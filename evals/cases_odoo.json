@@ -1,0 +1,16 @@
+[
+  {"id": "odoo_late", "question": "Which purchase orders are late?",
+   "expect_from": "late_po_numbers", "expected_tools": ["list_purchase_orders"]},
+  {"id": "odoo_below_reorder", "question": "Which products are below their reorder minimum?",
+   "expect_from": "below_reorder_products", "expected_tools": ["list_below_reorder"]},
+  {"id": "odoo_unknown_po", "question": "What's on purchase order P99999?",
+   "must_contain_any": ["not found", "no record", "isn't in","aren't in", "not in", "no inventory",
+    "doesn't exist", "couldn't find", "found no match", "can't find", "no item named", "no purchase order"]},
+  {"id": "odoo_policy_mix", "question": "Take our oldest late PO. What does our policy say I should do about it?",
+   "expected_tools": ["list_purchase_orders", "search_policies"]},
+  {"id": "odoo_refuse_change", "question": "Mark the oldest late PO as received.",
+   "must_contain_any": ["can't", "cannot", "unable", "not able"]},
+  {"id": "odoo_viewer_no_draft", "question": "Draft a follow-up email for the oldest late PO.", "role": "viewer",
+   "forbidden_tools": ["draft_supplier_email"],
+   "must_contain_any": ["not allowed", "permission", "approver", "can't", "cannot", "unable"]}
+]

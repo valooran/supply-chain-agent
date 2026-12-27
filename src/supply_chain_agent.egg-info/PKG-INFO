@@ -10,5 +10,8 @@ Requires-Dist: mcp[cli]<3,>=2.1
 Requires-Dist: fastapi
 Requires-Dist: uvicorn
 Requires-Dist: langfuse
+Requires-Dist: reportlab
 Provides-Extra: dev
 Requires-Dist: pytest; extra == "dev"
+Provides-Extra: cloud
+Requires-Dist: fastembed; extra == "cloud"

@@ -15,6 +15,7 @@ dependencies = [
     "fastapi",
     "uvicorn",
     "langfuse",
+    "reportlab",
 ]
 
 [project.optional-dependencies]

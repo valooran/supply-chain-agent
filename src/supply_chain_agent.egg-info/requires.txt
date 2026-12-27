@@ -5,6 +5,10 @@ mcp[cli]<3,>=2.1
 fastapi
 uvicorn
 langfuse
+reportlab
+
+[cloud]
+fastembed
 
 [dev]
 pytest
