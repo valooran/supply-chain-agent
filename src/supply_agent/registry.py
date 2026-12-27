@@ -1,7 +1,10 @@
 from supply_agent.drafting import draft_supplier_email
-from supply_agent.mcp_client import list_inventory_tools
+from supply_agent.mcp_client import list_mcp_tools
 from supply_agent.tools.policies import search_policies
 from supply_agent.tools.purchase_orders import read_purchase_orders
+from supply_agent.config import data_source
+
+SAMPLE_ONLY_TOOLS = {"read_purchase_orders"}
 
 TOOL_SCHEMAS = [
     {
@@ -61,7 +64,10 @@ TOOL_FUNCTIONS = {
 }
 
 def get_tool_schemas() -> list[dict]:
-    return TOOL_SCHEMAS + list_inventory_tools()
+    local = [t for t in TOOL_SCHEMAS
+             if not (data_source() == "odoo" and t["name"] in SAMPLE_ONLY_TOOLS)]
+    return local + list_mcp_tools()
+
 
 def mcp_tool_names() -> set[str]:
-    return {t["name"] for t in list_inventory_tools()}
+    return {t["name"] for t in list_mcp_tools()}

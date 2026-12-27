@@ -5,7 +5,7 @@ from datetime import date
 from supply_agent.llm import call_claude
 from supply_agent.registry import TOOL_FUNCTIONS, get_tool_schemas, mcp_tool_names
 from supply_agent.prompts import load_prompt
-from supply_agent.mcp_client import call_inventory_tool
+from supply_agent.mcp_client import call_mcp_tool
 from supply_agent.security import allowed_tools, redact_injections
 
 from langfuse import observe
@@ -14,7 +14,7 @@ MAX_STEPS = 8
 
 log = logging.getLogger("agent")
 
-def build_system_prompt(version: str = "v4", summary: str = "", today: str | None = None) -> str:
+def build_system_prompt(version: str = "v5", summary: str = "", today: str | None = None) -> str:
     prompt = load_prompt(f"system_{version}", today=today or date.today().isoformat())
     if summary:
         prompt += f"\n\n<conversation_summary>\n{summary}\n</conversation_summary>"
@@ -29,14 +29,14 @@ def run_tool(name: str, tool_input: dict, role: str = "viewer"):
         if name in TOOL_FUNCTIONS:
             return TOOL_FUNCTIONS[name](**tool_input)
         if name in mcp_tool_names():
-            return call_inventory_tool(name, tool_input)
+            return call_mcp_tool(name, tool_input)
         return {"error": f"Unknown tool: {name}"}
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
 
 @observe(name="agent-run")
 def run_agent(question, history=None, summary="", verbose=True,
-              prompt_version="v4", role="viewer", today=None):
+              prompt_version="v5", role="viewer", today=None):
     system = build_system_prompt(prompt_version, summary, today)
     tools = [t for t in get_tool_schemas() if t["name"] in allowed_tools(role)]
     messages = list(history or []) + [{"role": "user", "content": question}]

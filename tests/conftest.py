@@ -1,7 +1,9 @@
 import runpy
 from pathlib import Path
-
 import pytest
+import os
+
+os.environ["DATA_SOURCE"] = "sample" 
 
 @pytest.fixture(scope="session", autouse=True)
 def inventory_db():

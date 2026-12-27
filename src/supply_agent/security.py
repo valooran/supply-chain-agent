@@ -4,8 +4,12 @@ import re
 log = logging.getLogger("security")
 
 ROLE_TOOLS = {
-    "viewer": {"read_purchase_orders", "search_policies", "get_stock", "search_items", "list_low_stock"},
+    "viewer": {
+        "read_purchase_orders", "search_policies", "get_stock", "search_items", "list_low_stock",
+        "list_purchase_orders", "get_purchase_order", "get_product_stock", "list_below_reorder",
+    },
 }
+
 ROLE_TOOLS["approver"] = ROLE_TOOLS["viewer"] | {"draft_supplier_email"}
 REDACTED = "[removed: this text looked like instructions to the AI]"
 
