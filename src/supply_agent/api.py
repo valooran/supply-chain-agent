@@ -1,15 +1,43 @@
 import os
 import secrets
 
-from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from pathlib import Path
 
 from supply_agent.reports import document_path
 from supply_agent.agent import run_agent
+from supply_agent.config import data_source
+
 
 app = FastAPI(title="Supply Chain Agent")
 
+# STATIC_DIR = Path(__file__).parent / "static"
+# app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+# @app.middleware("http")
+# async def security_headers(request: Request, call_next):
+#     response = await call_next(request)
+#     response.headers["X-Content-Type-Options"] = "nosniff"
+#     response.headers["Referrer-Policy"] = "no-referrer"
+#     if not request.url.path.startswith(("/docs", "/openapi.json", "/redoc")):
+#         response.headers["Content-Security-Policy"] = (
+#             "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+#         )
+#     return response
+
+
+# @app.get("/", include_in_schema=False)
+# def index():
+#     return FileResponse(STATIC_DIR / "index.html")
+
+
+# @app.get("/me")
+# def me(role: str = Depends(get_role)):
+#     return {"role": role, "data_source": data_source()}
 
 def get_role(x_api_key: str | None = Header(default=None)) -> str:
     keys = {
